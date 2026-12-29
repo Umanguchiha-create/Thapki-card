@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greeting Card for Thapki</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="border">✨💖🌸🎀✨💖🌸🎀✨</div>
+    <h1 id="header">Dear Thapki, meri pyari sister! 🌷</h1>
+    <ul id="messages"></ul>
+    <div class="footer" id="footer">With lots of love, Umang 💌</div>
+    <div class="border">🎀🌸💖✨🎀🌸💖✨🎀</div>
+    <button id="wishBtn" type="button">Change Wish ✨</button>
+  </div>
+
+  <script>
+    const toName = "Thapki";
+    const fromName = "Umang";
+
+    const wishes = [
+      [
+        "Tum meri sabse badi strength ho! 🌟",
+        "Har din tumhari smile se aur bright ho jata hai. 😊🎈",
+        "Hamesha khush raho, healthy raho, aur apne sapne poore karo. 🦋✨"
+      ],
+      [
+        "Best sister award hamesha tumhara! 🏆💖",
+        "Tumhare bina ghar aur din dono adhure lagte hain. 🌸",
+        "Keep shining, Thapki! 💫🎀"
+      ],
+      [
+        "Chhoti-chhoti baaton par hasna tumse hi seekha hai. 😄",
+        "Har mushkil mein tum saath hoti ho—thank you! 🤗🌷"
+      ]
+    ];
+
+    let idx = 0;
+
+    function showWish() {
+      document.getElementById("header").textContent = `Dear ${toName}, meri pyari sister! 🌷`;
+      document.getElementById("footer").textContent = `With lots of love, ${fromName} 💌`;
+
+      const ul = document.getElementById("messages");
+      ul.innerHTML = "";
+      wishes[idx].forEach((line) => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        ul.appendChild(li);
+      });
+    }
+
+    document.getElementById("wishBtn").addEventListener("click", () => {
+      idx = (idx + 1) % wishes.length;
+      showWish();
+    });
+
+    showWish();
+  </script>
+</body>
+</html>
